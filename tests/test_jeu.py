@@ -1,3 +1,5 @@
+import pytest
+from src.exceptions import DonneeInvalideError
 
 from src.jeu import Partie
 
@@ -34,12 +36,8 @@ def test_quatrieme_proposition_refusee():
     partie.proposer("60")
     partie.proposer("70")
 
-    try:
-        resultat = partie.proposer("100")
-    except Exception:
-        return
-
-    assert resultat["etat"] != "GAGNE"
+    with pytest.raises(DonneeInvalideError):
+        partie.proposer("100")
 
 
 def test_saisie_invalide_sans_perdre_essai():

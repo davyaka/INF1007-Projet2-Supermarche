@@ -1,5 +1,7 @@
 """Modèle de total : préparation, évaluation et chargement pour l'interface."""
 
+from typing import Any, Callable
+
 import json
 import os
 from functools import wraps
@@ -19,10 +21,10 @@ NUMERIQUES = ["prix_unitaire", "heure"]
 CATEGORIELLES = [nom for nom in ENTREES if nom not in NUMERIQUES]
 
 
-def chronometrer(fonction):
+def chronometrer(fonction: Callable) -> Callable:
     """Décore une fonction en affichant sa durée ; conserve résultat et exceptions."""
     @wraps(fonction)
-    def enveloppe(*args, **kwargs):
+    def enveloppe(*args: Any, **kwargs: Any) -> Any:
         """Transmet les arguments, renvoie le résultat et affiche le temps écoulé."""
         debut = perf_counter()
         resultat = fonction(*args, **kwargs)
@@ -31,7 +33,7 @@ def chronometrer(fonction):
     return enveloppe
 
 
-def rmse_numpy(reels, predictions) -> float:
+def rmse_numpy(reels: np.ndarray | pd.Series | list[float], predictions: np.ndarray | pd.Series | list[float]) -> float:
     """Renvoie la RMSE vectorisée ; lève ValueError sur tableaux invalides."""
     reels = np.asarray(reels, dtype=float)
     predictions = np.asarray(predictions, dtype=float)

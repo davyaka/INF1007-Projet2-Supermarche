@@ -8,14 +8,15 @@ from .exceptions import DonneeInvalideError
 class Partie:
     """Gère une manche de trois essais."""
 
-    def __init__(self):
+    def __init__(self) -> None:
+        """Initialise une manche inactive, sans cible et sans essai ; ne renvoie rien."""
         self._cible = None
         self._essais = []
         self._etat = "NON_COMMENCE"
         self._tolerance = None
 
-    def demarrer(self, prediction: float):
-        """Démarre une nouvelle manche avec une cible secrète."""
+    def demarrer(self, prediction: float) -> None:
+        """Reçoit une prédiction, fixe cible et tolérance ; lève DonneeInvalideError si elle est invalide."""
         if not math.isfinite(prediction) or prediction <= 0:
             raise DonneeInvalideError("Prédiction invalide.")
 
@@ -37,6 +38,12 @@ class Partie:
         """Retourne le nombre de tentatives restantes."""
         return 3 - len(self._essais)
 
+    def informations(self) -> dict:
+        """Renvoie cible et tolérance pour la sauvegarde, jamais pour l'affichage actif."""
+        if self._cible is None:
+            raise DonneeInvalideError("Aucune partie commencée.")
+        return {"cible": float(self._cible), "tolerance": float(self._tolerance)}
+
     def proposer(self, montant: str) -> dict:
         """Vérifie une proposition et retourne le résultat."""
         if self._etat != "EN_COURS":
@@ -54,9 +61,12 @@ class Partie:
                 "Le montant doit être positif ou nul et fini."
             )
 
-        proposition = proposition.quantize(
-            Decimal("0.01"), rounding=ROUND_HALF_UP
-        )
+        try:
+            proposition = proposition.quantize(
+                Decimal("0.01"), rounding=ROUND_HALF_UP
+            )
+        except InvalidOperation:
+            raise DonneeInvalideError("Le montant saisi est trop grand.") from None
         self._essais.append(proposition)
 
         difference = abs(proposition - self._cible)
@@ -83,4 +93,4 @@ class Partie:
 
         return resultat
 
-    
+

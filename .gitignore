@@ -219,13 +219,11 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-<<<<<<< HEAD
 # Fichiers locaux du projet INF1007
 .DS_Store
 historique_parties.csv
 historique_test.csv
 test_historique_manuel.py
-=======
 # CSV local : licence de redistribution à confirmer avant publication.
 /supermarket_sales - Sheet1.csv
 /donnees/supermarket_sales.csv
@@ -234,4 +232,8 @@ test_historique_manuel.py
 # Historique local des parties.
 /historique.csv
 /historique.json
->>>>>>> origin/main
+/historique_parties.csv
+
+# Rapports générés (la synthèse versionnée est dans docs/COUVERTURE.txt).
+/coverage.json
+/coverage.xml

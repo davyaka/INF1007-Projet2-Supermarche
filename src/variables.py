@@ -8,16 +8,18 @@ from .exceptions import DonneeInvalideError
 class Variable(ABC):
     """Classe abstraite représentant une variable."""
 
-    def __init__(self, nom: str, libelle: str):
+    def __init__(self, nom: str, libelle: str) -> None:
+        """Conserve les paramètres de la variable reçus ; ne renvoie rien."""
         self._nom = nom
         self._libelle = libelle
 
     @abstractmethod
-    def valider(self, valeur: str):
-        """Valide une valeur saisie."""
+    def valider(self, valeur: str) -> str | float | int:
+        """Renvoie la valeur saisie après validation ; lève DonneeInvalideError si elle est invalide."""
         pass
 
-    def __str__(self):
+    def __str__(self) -> str:
+        """Renvoie le libellé lisible de la variable ; ne modifie pas son état."""
         return self._libelle
 
 
@@ -31,13 +33,15 @@ class VariableNumerique(Variable):
         minimum: float,
         maximum: float,
         entier: bool = False
-    ):
+    ) -> None:
+        """Conserve les paramètres de la variable reçus ; ne renvoie rien."""
         super().__init__(nom, libelle)
         self._minimum = minimum
         self._maximum = maximum
         self._entier = entier
 
     def valider(self, valeur: str) -> float | int:
+        """Renvoie la valeur saisie après validation ; lève DonneeInvalideError si elle est invalide."""
         if not isinstance(valeur, str):
             raise DonneeInvalideError(
                 "La valeur doit être une chaîne de caractères."
@@ -84,11 +88,13 @@ class VariableCategorielle(Variable):
         nom: str,
         libelle: str,
         categories: list[str]
-    ):
+    ) -> None:
+        """Conserve les paramètres de la variable reçus ; ne renvoie rien."""
         super().__init__(nom, libelle)
         self._categories = tuple(categories)
 
     def valider(self, valeur: str) -> str:
+        """Renvoie la valeur saisie après validation ; lève DonneeInvalideError si elle est invalide."""
         if not isinstance(valeur, str):
             raise DonneeInvalideError(
                 "Veuillez entrer du texte."

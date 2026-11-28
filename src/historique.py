@@ -2,14 +2,14 @@
 import csv
 import json
 import os
-from pathlib import Path
 
 
 class Historique:
     """Gère la sauvegarde des parties dans un fichier CSV."""
 
-    def __init__(self, chemin: str):
-        self._chemin = Path(chemin)
+    def __init__(self, chemin: str) -> None:
+        """Mémorise le chemin du CSV reçu sans ouvrir de fichier ; ne renvoie rien."""
+        self._chemin = chemin
 
     def ajouter(self, enregistrement: dict) -> None:
         """Ajoute une partie ou actualise une partie existante."""
@@ -28,7 +28,7 @@ class Historique:
 
     def lire(self) -> list[dict]:
         """Retourne les parties enregistrées."""
-        if not self._chemin.exists():
+        if not os.path.isfile(self._chemin):
             return []
 
         with open(
@@ -48,9 +48,8 @@ class Historique:
 
     def _sauvegarder(self, donnees: list[dict]) -> None:
         """Enregistre les parties avec un en-tête unique."""
-        self._chemin.parent.mkdir(
-            parents=True, exist_ok=True
-        )
+        dossier = os.path.dirname(os.path.abspath(self._chemin))
+        os.makedirs(dossier, exist_ok=True)
 
         colonnes = [
             "id_manche", "horodatage", "mode",

@@ -1,0 +1,43 @@
+name: Tests Python
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Exécuter les tests et mesurer la couverture
+        run: |
+          python -m coverage run -m pytest -q
+          python -m coverage report
+          python -m coverage html
+          python -m coverage xml
+      - name: Publier le résumé
+        if: always()
+        run: |
+          echo '### Couverture des tests' >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          python -m coverage report >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Conserver les rapports de couverture
+        uses: actions/upload-artifact@v4
+        with:
+          name: couverture-tests
+          path: |
+            htmlcov/
+            coverage.xml

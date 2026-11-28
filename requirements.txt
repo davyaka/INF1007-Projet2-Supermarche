@@ -1,13 +1,9 @@
-<<<<<<< HEAD
-matplotlib
-pytest
-=======
-# Dépendances prévues. Consigner les versions après validation de l'environnement.
-pandas
-numpy
-matplotlib
-scikit-learn
-joblib
-pytest
-coverage
->>>>>>> origin/main
+
+# Versions utilisées avec le modèle sauvegardé (Python 3.14).
+pandas==3.1.1
+numpy==2.3.3
+matplotlib==3.10.6
+scikit-learn==1.9.1
+joblib==1.6.0
+pytest==9.2.0
+coverage==7.17.3

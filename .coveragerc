@@ -1,0 +1,11 @@
+[run]
+source = src
+omit =
+    src/interface_sauvegarde.py
+
+[report]
+show_missing = True
+precision = 1
+
+[html]
+directory = htmlcov
